@@ -22,7 +22,7 @@ Nevertheless, I think about these Paranal skies a lot. Out of boredom I've creat
 
 <a href="docs/images/image_inspiration_midnight.png?raw=true"><img src="docs/images/thumbnails/midnight.webp" alt="A telescope laser against the Milky Way beside the Galactic Centre in moonlit blue" width="100%"></a>
 
-
+Here are all eight colormaps you can choose: 
 
 ![The Galactic Centre in Paranal Dawn, Morning, Daylight, Noon, Dusk, Sunset, Twilight and Midnight](docs/images/paranal_showcase.png)
 
@@ -68,41 +68,19 @@ python -m pip install '.[tutorial]'
 jupyter lab examples/Paranal_Tutorial.ipynb
 ```
 
-The notebook runs offline with the small FITS cutouts in `examples/data/`. Every gallery is plotted from pixel values, so you can change the map or stretch. If you have the full observations, put `MeerKAT_Galactic_Centre_1284MHz-StokesI.fits` and `m82_halpha.fits` under `showoff_data/` at the repository root. The notebook uses each full file when available.
+## A caution, how these were made, a note on perceptual uniformity
 
-You can also render the M82 gallery directly from the bundled cutout.
+The caution is that these aren't actually that great for data display (lol), and you'd probably be better off going with e.g. `viridis`. Especially for low contrast faint features, 
+you'll find several better defaults whose perceptual lightness changes more evenly with normalized intensity. But hey, this was just a dumb quick side project, so who cares. To be fair to me, these *are* very perceptually uniform maps and work well in most situations. 
 
-```sh
-python examples/showcase.py --fits examples/data/m82_preview.fits.gz --output build/m82.png
-```
+Each colormap contains 256 colors spaced along a path in **CAM02-UCS**, a color space in which distance approximates perceived color difference. The aim is for one step along the normalized data scale to produce a similarly visible change in color, whether that step falls in the shadows, midtones, or highlights. [Luo, Cui & Li (2006)](https://doi.org/10.1002/col.20227)
 
-[View the M82 Hα gallery](docs/images/m82_showcase.png) · [View the 3D color-space audit](docs/images/visual_audit.png) · [Read the design notes](docs/design.md)
+Using Claude (sorry but I aint got time for anything else), the color tables were audited for uniformity by measuring the distance (ΔE′) between every pair of neighboring colors. Across all eight maps, the largest departure from a map’s own mean step size is **0.0325%**, in Paranal Noon. Perceptual lightness (J′) also increases at every one of the 255 steps in each forward map, so higher values consistently appear lighter. [Kovesi (2015)](https://arxiv.org/abs/1509.03700). 
 
-## Palette inspiration
+[![Paths of all eight Paranal colormaps in CAM02-UCS. Height represents lightness, circles mark low data values, and diamonds mark high values.](docs/images/visual_audit.png)](docs/images/visual_audit.png?raw=true)
 
-Each panel pairs a photograph by Grant Tremblay with a DS9 view of the Galactic Centre or M82 in the corresponding colormap. Click a panel to open the full-resolution image.
+[Inspect Paranal Midnight’s lightness and step-size curves](docs/images/visual_audit_midnight.png?raw=true). In the lower-right panel, zero means that a color step exactly matches the map’s mean step size.
 
+### Credits
 
-## Match the gallery typography
-
-Use `style_context()` around figure creation and saving for the same typography and 200 dpi PNGs. The notebook displays figures at 2× resolution. Titles use Proxima Nova Medium with its natural spacing, body text uses Regular, and panel headings use Bold. The theme uses locally installed fonts and falls back to DejaVu Sans. If you keep the Proxima Nova files in a separate folder, set `PARANAL_FONT_DIR` to its path before starting Python.
-
-```python
-from paranal_colormaps.plot_style import hero, style_context
-
-with style_context():
-    fig, ax = plt.subplots(layout="constrained")
-    im = ax.imshow(intensity, cmap=get_cmap("paranal_dusk"), origin="lower")
-    hero(ax.set_title("Paranal Dusk", fontsize=24))
-    fig.colorbar(im, ax=ax, label="Relative intensity")
-    fig.savefig("paranal_dusk.png")
-```
-
-## Repository layout
-
-| Directory | Contents |
-| --- | --- |
-| [src/paranal_colormaps/](src/paranal_colormaps/) | Installable Python package, RGB tables, and individual DS9 lookup tables |
-| [examples/](examples/) | Jupyter tutorial, plotting scripts, and small FITS cutouts |
-| [docs/](docs/) | Design notes, gallery images, and the DS9 download |
-| [scripts/](scripts/) | Tools for building the colormaps, auditing them, and exporting DS9 files |
+Coding done (initially, a few years ago) by Grant Tremblay, then Claude Opus 5.5, a bit of GPT Astra 6.2 after I ran out of Claude credits for the day. Photos and design are by Grant. You are free to use these however you wish, without attribution. I am happy to take pull requests, but I'm not really going to spend anymore time on this largely irrelevant nostalgia trip! 
