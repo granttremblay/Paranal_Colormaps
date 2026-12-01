@@ -4,7 +4,7 @@
 
 Eight perceptually uniform sequential colormaps for Matplotlib, inspired by the changing light at Paranal. The gallery shows the same MeerKAT Galactic Centre observation and intensity scale in every panel.
 
-[Browse the eight palettes](docs/images/palettes.png) · [Open the tutorial](examples/Paranal_Tutorial.ipynb) · [Download the DS9 lookup tables](docs/downloads/paranal-ds9-luts.zip?raw=true)
+[Browse the eight palettes](docs/images/palettes.png) · [See the inspiration](#palette-inspiration) · [Open the tutorial](examples/Paranal_Tutorial.ipynb) · [Download the DS9 lookup tables](docs/downloads/paranal-ds9-luts.zip?raw=true)
 
 ![The Galactic Centre in Paranal Dawn, Morning, Daylight, Noon, Dusk, Sunset, Twilight and Midnight](docs/images/paranal_showcase.png)
 
@@ -59,6 +59,21 @@ python examples/showcase.py --fits examples/data/m82_preview.fits.gz --output bu
 ```
 
 [View the M82 Hα gallery](docs/images/m82_showcase.png) · [View the 3D color-space audit](docs/images/visual_audit.png) · [Read the design notes](docs/design.md)
+
+## Palette inspiration
+
+Each panel pairs a photograph by Grant Tremblay with a DS9 view of the Galactic Centre or M82 in the corresponding colormap. Click a panel to open the full-resolution image.
+
+<table>
+  <tr>
+    <td width="50%"><a href="docs/images/image_inspiration_dawn.png?raw=true"><img src="docs/images/thumbnails/dawn.webp" alt="Telescopes under a lilac dawn sky beside the Galactic Centre in pale blue"><br>Paranal Dawn</a></td>
+    <td width="50%"><a href="docs/images/image_inspiration_sunset.png?raw=true"><img src="docs/images/thumbnails/sunset.webp" alt="The sun on the horizon beside the Galactic Centre in red and orange"><br>Paranal Sunset</a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="docs/images/image_inspiration_twilight.png?raw=true"><img src="docs/images/thumbnails/twilight.webp" alt="Mountain ridges beneath a fading twilight sky beside M82 in violet and gold"><br>Paranal Twilight</a></td>
+    <td width="50%"><a href="docs/images/image_inspiration_midnight.png?raw=true"><img src="docs/images/thumbnails/midnight.webp" alt="A telescope laser against the Milky Way beside the Galactic Centre in moonlit blue"><br>Paranal Midnight</a></td>
+  </tr>
+</table>
 
 ## Match the gallery typography
 
