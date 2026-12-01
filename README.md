@@ -1,16 +1,32 @@
 ![Paranal, perceptually uniform colormaps for Matplotlib and DS9 by Grant Tremblay, over a twilight view of the observatory](docs/images/paranal_banner_web.webp)
 
-# Paranal | Perceptually Uniform Colormaps for Data Display
+# Paranal
+## Perceptually Uniform Colormaps for Matplotlib and DS9, inspired by the skies over  Paranal Observatory
 
-For my first postdoc, I was a [Fellow at the European Southern Observatory](www.eso.org) (ESO), spending half of my time at ESO's Paranal Observatory. My job was to operate Kueyen, the second Unit Telescope of the Very Large Telescope.  
+For my first postdoc, I was a [Fellow at the European Southern Observatory](https://www.eso.org) (ESO), spending half of my time at ESO's Paranal Observatory. My job was to operate Kueyen (❤️ miss you buddy), the second Unit Telescope of the [Very Large Telescope](https://www.eso.org/public/teles-instr/paranal-observatory/vlt/).
 
-[Browse the eight palettes](docs/images/palettes.png) · [See the inspiration](#palette-inspiration) · [Open the tutorial](examples/Paranal_Tutorial.ipynb) · [Download the DS9 lookup tables](docs/downloads/paranal-ds9-luts.zip?raw=true)
+Each night, before our shift, we'd head out to the platform to watch [the most spectacular sunsets](https://www.granttremblay.com/blog/solitude) you could possibly imagine (I even saw three green flashes over the years). The sky would then fade through the most stunning shades of metallic purple and blue that I have never once been able to capture properly in a photograph (let alone a colormap 🥴).
+
+Nevertheless, I think about these Paranal skies a lot. Out of boredom I've created a few perceptually uniform colormaps that at least *attempt* to take inspiration from some of these skies. They are designed to be used in Matplotlib and SAOImage DS9, and they are free for anyone to use.
+
+
+<a href="docs/images/image_inspiration_dawn.png?raw=true"><img src="docs/images/thumbnails/dawn.webp" alt="Telescopes under a lilac dawn sky beside the Galactic Centre in pale blue" width="100%"></a>
+
+<a href="docs/images/image_inspiration_sunset.png?raw=true"><img src="docs/images/thumbnails/sunset.webp" alt="The sun on the horizon beside the Galactic Centre in red and orange" width="100%"></a>
+
+<a href="docs/images/image_inspiration_twilight.png?raw=true"><img src="docs/images/thumbnails/twilight.webp" alt="Mountain ridges beneath a fading twilight sky beside M82 in violet and gold" width="100%"></a>
+
+<a href="docs/images/image_inspiration_midnight.png?raw=true"><img src="docs/images/thumbnails/midnight.webp" alt="A telescope laser against the Milky Way beside the Galactic Centre in moonlit blue" width="100%"></a>
+
+
+
+[Browse the eight palettes](docs/images/palettes.png) · [Open the tutorial](examples/Paranal_Tutorial.ipynb) · [Download the DS9 lookup tables](docs/downloads/paranal-ds9-luts.zip?raw=true)
 
 ![The Galactic Centre in Paranal Dawn, Morning, Daylight, Noon, Dusk, Sunset, Twilight and Midnight](docs/images/paranal_showcase.png)
 
-## Quick start
+## How to use these in Python/Matplotlib
 
-From the root of a clone of this repository, run `python -m pip install .`. Pass the result of `get_cmap` to any Matplotlib function that accepts a colormap.
+Clone this repository, ``cd`` and then run `python -m pip install .`. Pass the result of `get_cmap` to any Matplotlib function that accepts a colormap.
 
 ```python
 import matplotlib.pyplot as plt
@@ -64,16 +80,6 @@ python examples/showcase.py --fits examples/data/m82_preview.fits.gz --output bu
 
 Each panel pairs a photograph by Grant Tremblay with a DS9 view of the Galactic Centre or M82 in the corresponding colormap. Click a panel to open the full-resolution image.
 
-<table>
-  <tr>
-    <td width="50%"><a href="docs/images/image_inspiration_dawn.png?raw=true"><img src="docs/images/thumbnails/dawn.webp" alt="Telescopes under a lilac dawn sky beside the Galactic Centre in pale blue"><br>Paranal Dawn</a></td>
-    <td width="50%"><a href="docs/images/image_inspiration_sunset.png?raw=true"><img src="docs/images/thumbnails/sunset.webp" alt="The sun on the horizon beside the Galactic Centre in red and orange"><br>Paranal Sunset</a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="docs/images/image_inspiration_twilight.png?raw=true"><img src="docs/images/thumbnails/twilight.webp" alt="Mountain ridges beneath a fading twilight sky beside M82 in violet and gold"><br>Paranal Twilight</a></td>
-    <td width="50%"><a href="docs/images/image_inspiration_midnight.png?raw=true"><img src="docs/images/thumbnails/midnight.webp" alt="A telescope laser against the Milky Way beside the Galactic Centre in moonlit blue"><br>Paranal Midnight</a></td>
-  </tr>
-</table>
 
 ## Match the gallery typography
 
