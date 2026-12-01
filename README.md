@@ -92,4 +92,4 @@ Coding done (initially, a few years ago) by Grant Tremblay, then Claude Opus 5.5
 (my buddy Linda and I at sunset) 
 
 <a href="docs/images/grant_at_paranal_2.jpg?raw=true"><img src="docs/images/grant_at_paranal_2.jpg" alt="blah" width="50%"></a>
-(pic of the time I brought my parents to Chile) 
+(pic of the time I brought my mom & dad to Chile) 
