@@ -83,4 +83,11 @@ Using Claude (sorry but I aint got time for anything else), the color tables wer
 
 ### Credits
 
-Coding done (initially, a few years ago) by Grant Tremblay, then Claude Opus 5.5, a bit of GPT Astra 6.2 after I ran out of Claude credits for the day. Photos and design are by Grant. You are free to use these however you wish, without attribution. I am happy to take pull requests, but I'm not really going to spend anymore time on this largely irrelevant nostalgia trip! 
+Coding done (initially, a few years ago) by Grant Tremblay, then Claude Opus 5.5, a bit of GPT Astra 6.2 after I ran out of Claude credits for the day. Photos and design are by Grant. You are free to use these however you wish, without attribution. I am happy to take pull requests, but I'm not really going to spend anymore time on this largely irrelevant nostalgia trip!
+
+
+-- ❤️Grant
+
+<a href="docs/images/grant_at_paranal.jpg?raw=true"><img src="docs/images/grant_at_paranal.jpg" alt="blah" width="50%"></a>
+
+<a href="docs/images/grant_at_paranal_2.jpg?raw=true"><img src="docs/images/grant_at_paranal_2.jpg" alt="blah" width="50%"></a>
