@@ -1,8 +1,8 @@
 ![Paranal, perceptually uniform colormaps for Matplotlib and DS9 by Grant Tremblay, over a twilight view of the observatory](docs/images/paranal_banner_web.webp)
 
-# Paranal Colormaps
+# Paranal | Perceptually Uniform Colormaps for Data Display
 
-Eight perceptually uniform sequential colormaps for Matplotlib, inspired by the changing light at Paranal. The gallery shows the same MeerKAT Galactic Centre observation and intensity scale in every panel.
+For my first postdoc, I was a [Fellow at the European Southern Observatory](www.eso.org) (ESO), spending half of my time at ESO's Paranal Observatory. My job was to operate Kueyen, the second Unit Telescope of the Very Large Telescope.  
 
 [Browse the eight palettes](docs/images/palettes.png) · [See the inspiration](#palette-inspiration) · [Open the tutorial](examples/Paranal_Tutorial.ipynb) · [Download the DS9 lookup tables](docs/downloads/paranal-ds9-luts.zip?raw=true)
 
