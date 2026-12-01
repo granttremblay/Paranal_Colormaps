@@ -3,6 +3,10 @@
 # Paranal
 ## Perceptually Uniform Colormaps for Matplotlib and DS9, inspired by the skies over  Paranal Observatory
 
+
+
+[Browse the palettes](docs/images/palettes.png) · [Open the tutorial](examples/Paranal_Tutorial.ipynb) · [Download the DS9 lookup tables](docs/downloads/paranal-ds9-luts.zip?raw=true)
+
 For my first postdoc, I was a [Fellow at the European Southern Observatory](https://www.eso.org) (ESO), spending half of my time at ESO's Paranal Observatory. My job was to operate Kueyen (❤️ miss you buddy), the second Unit Telescope of the [Very Large Telescope](https://www.eso.org/public/teles-instr/paranal-observatory/vlt/).
 
 Each night, before our shift, we'd head out to the platform to watch [the most spectacular sunsets](https://www.granttremblay.com/blog/solitude) you could possibly imagine (I even saw three green flashes over the years). The sky would then fade through the most stunning shades of metallic purple and blue that I have never once been able to capture properly in a photograph (let alone a colormap 🥴).
@@ -20,13 +24,11 @@ Nevertheless, I think about these Paranal skies a lot. Out of boredom I've creat
 
 
 
-[Browse the eight palettes](docs/images/palettes.png) · [Open the tutorial](examples/Paranal_Tutorial.ipynb) · [Download the DS9 lookup tables](docs/downloads/paranal-ds9-luts.zip?raw=true)
-
 ![The Galactic Centre in Paranal Dawn, Morning, Daylight, Noon, Dusk, Sunset, Twilight and Midnight](docs/images/paranal_showcase.png)
 
 ## How to use these in Python/Matplotlib
 
-Clone this repository, ``cd`` and then run `python -m pip install .`. Pass the result of `get_cmap` to any Matplotlib function that accepts a colormap.
+Clone this repository, ``cd`` into it, and then run `python -m pip install .`. Within Python, you can pass the result of `get_cmap` to any Matplotlib function that accepts a colormap. For example: 
 
 ```python
 import matplotlib.pyplot as plt
@@ -45,9 +47,9 @@ plt.show()
 
 `names` lists all eight colormap IDs. Append `_r` to reverse any map. For example, `paranal_dusk` goes from dark plum to pale gold as values increase, and `paranal_dusk_r` puts gold at the low end. To use a name directly, call `paranal_colormaps.register()` after importing the package, then pass `cmap="paranal_midnight"`.
 
-## Use the maps in SAOImage DS9
+## How to use the colormaps in SAOImage DS9
 
-[Download all eight DS9 lookup tables](docs/downloads/paranal-ds9-luts.zip?raw=true) or choose an [individual `.lut` file](src/paranal_colormaps/ds9/). No Python installation is needed. Unzip the download, open an image in DS9, and choose **Color → Colormap Parameters**. In that window choose **File → Open** and select a `.lut` file. Switch between loaded maps under **Color → User**, or choose **Color → Invert Colormap** to reverse one.
+[Download all eight DS9 lookup tables](docs/downloads/paranal-ds9-luts.zip?raw=true) or choose an [individual `.lut` file](src/paranal_colormaps/ds9/). Unzip the download, open an image in DS9, and choose **Color → Colormap Parameters**. In that window choose **File → Open** and select a `.lut` file. Switch between loaded maps under **Color → User**, or choose **Color → Invert Colormap** to reverse one.
 
 From the repository root, you can also load a map when opening an observation:
 
@@ -55,11 +57,11 @@ From the repository root, you can also load a map when opening an observation:
 ds9 examples/data/m82_preview.fits.gz -cmap load src/paranal_colormaps/ds9/paranal_sunset.lut
 ```
 
-Each file contains the same 256 RGB entries as its Matplotlib counterpart, in low-to-high data order. [DS9 color table formats](https://ds9.si.edu/doc/ref/file.html)
+[A note on DS9 color table formats](https://ds9.si.edu/doc/ref/file.html)
 
-## Try it on the sky
+## Example notebook
 
-The [Jupyter tutorial](examples/Paranal_Tutorial.ipynb) compares all eight maps on the MeerKAT 1.284 GHz Galactic Centre mosaic and on the Hubble ACS F658N image of M82 (program 10776). It also plots their paths in CAM02-UCS and shows how to read the lightness and color-step diagnostics. [MeerKAT observation: Heywood et al. (2022)](https://doi.org/10.3847/1538-4357/ac449a)
+I include a Claude-generated [Jupyter tutorial](examples/Paranal_Tutorial.ipynb) that walks you through some use cases in Python. To install its dependencies and run it, do this: 
 
 ```sh
 python -m pip install '.[tutorial]'
